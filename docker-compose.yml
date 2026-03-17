@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  node-api:
+    build: ./node-api
+    ports:
+      - "3001:3000"
+
+  go-api:
+    build: ./go-api
+    ports:
+      - "4000:4000"
+    depends_on:
+      - node-api
